@@ -355,51 +355,40 @@ th {
   font-size: 11px;
 }
 
-.grafik-batang {
+.kepala-grafik {
   display: flex;
-  align-items: flex-end;
-  gap: 14px;
-  height: 200px;
-  padding-top: 16px;
-  overflow-x: auto;
-}
-
-.kolom-grafik {
-  flex: 1;
-  min-width: 72px;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
 }
 
-.nilai-grafik {
-  font-size: 11px;
+.tooltip-grafik {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  min-width: 220px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+}
+
+.judul-tooltip {
   font-weight: 700;
-  color: #1e40af;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #334155;
 }
 
-.wadah-batang {
-  flex: 1;
-  width: 100%;
-  max-width: 48px;
-  background: #e2e8f0;
-  border-radius: 8px 8px 0 0;
+.baris-tooltip {
   display: flex;
-  align-items: flex-end;
-  overflow: hidden;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 3px;
+  color: #cbd5e1;
 }
 
-.batang-grafik {
-  width: 100%;
-  background: #2563eb;
-  border-radius: 8px 8px 0 0;
-}
-
-.label-grafik {
-  font-size: 11px;
-  color: #475569;
-  margin-top: 6px;
-  text-align: center;
+.baris-tooltip strong {
+  color: #fff;
 }

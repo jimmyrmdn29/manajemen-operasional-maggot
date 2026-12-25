@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ambilApi } from '../umum/klienApi.js';
-import { formatAngka, formatTanggalIndonesia } from '../umum/formatTampilan.js';
+import { formatAngka } from '../umum/formatTampilan.js';
+import GrafikKombinasiProyeksi from '../proyeksi-panen/GrafikKombinasiProyeksi.jsx';
 
 export default function HalamanBeranda({ pengguna, saatPindahMenu }) {
   const [ringkasan, setRingkasan] = useState(null);
@@ -114,23 +115,15 @@ export default function HalamanBeranda({ pengguna, saatPindahMenu }) {
         </div>
 
         <div className="kartu">
-          <h3>Jadwal Panen Terdekat</h3>
+          <h3>Ringkasan Proyeksi 7 Hari ke Depan</h3>
           {proyeksi.length === 0 ? (
             <p className="teks-redup">Belum ada prediksi panen dalam 7 hari ke depan.</p>
           ) : (
-            <div className="daftar-rincian">
-              {proyeksi.slice(0, 4).map((baris) => (
-                <div key={baris.tanggal_panen}>
-                  <span>
-                    {formatTanggalIndonesia(baris.tanggal_panen)} ({baris.jumlah_batch} batch)
-                  </span>
-                  <strong>
-                    {formatAngka(baris.batas_bawah_kilogram)} –{' '}
-                    {formatAngka(baris.batas_atas_kilogram)} kg
-                  </strong>
-                </div>
-              ))}
-            </div>
+            <GrafikKombinasiProyeksi
+              daftarProyeksi={proyeksi}
+              rentangHari={7}
+              modeRingkas
+            />
           )}
         </div>
       </div>
