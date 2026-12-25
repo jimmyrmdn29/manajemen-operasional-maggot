@@ -5,6 +5,8 @@ import {
   formatTanggalIndonesia,
   terjemahkanPenandaKualitas,
 } from '../umum/formatTampilan.js';
+import GrafikKombinasiProyeksi from './GrafikKombinasiProyeksi.jsx';
+import GrafikPitaKetidakpastian from './GrafikPitaKetidakpastian.jsx';
 
 export default function HalamanProyeksiPanen() {
   const [rentangHari, setRentangHari] = useState(7);
@@ -27,11 +29,6 @@ export default function HalamanProyeksiPanen() {
     }
     muatProyeksi();
   }, [rentangHari]);
-
-  const nilaiMaksimalGrafik = Math.max(
-    1,
-    ...daftarProyeksi.map((baris) => Number(baris.batas_atas_kilogram ?? 0))
-  );
 
   return (
     <div>
@@ -61,30 +58,32 @@ export default function HalamanProyeksiPanen() {
       {pesanKesalahan && <div className="pesan-error">{pesanKesalahan}</div>}
 
       <div className="kartu">
-        <h3>Grafik Rentang Estimasi Berat Panen</h3>
+        <h3>
+          Berapa estimasi panen harian dan tren pembanding {rentangHari} hari ke depan?
+        </h3>
         {sedangMemuat ? (
           <p className="teks-redup">Memuat proyeksi...</p>
         ) : daftarProyeksi.length === 0 ? (
           <p className="teks-redup">Belum ada batch aktif dengan jadwal panen di rentang ini.</p>
         ) : (
-          <div className="grafik-batang">
-            {daftarProyeksi.map((baris) => {
-              const tinggiPersen = Math.round(
-                (Number(baris.estimasi_tengah_kilogram ?? 0) / nilaiMaksimalGrafik) * 100
-              );
-              return (
-                <div key={baris.tanggal_panen} className="kolom-grafik">
-                  <div className="nilai-grafik">
-                    {formatAngka(baris.estimasi_tengah_kilogram, 1)} kg
-                  </div>
-                  <div className="wadah-batang">
-                    <div className="batang-grafik" style={{ height: `${Math.max(6, tinggiPersen)}%` }} />
-                  </div>
-                  <div className="label-grafik">{formatTanggalIndonesia(baris.tanggal_panen)}</div>
-                </div>
-              );
-            })}
-          </div>
+          <GrafikKombinasiProyeksi
+            daftarProyeksi={daftarProyeksi}
+            rentangHari={rentangHari}
+          />
+        )}
+      </div>
+
+      <div className="kartu">
+        <h3>Seberapa lebar rentang ketidakpastian proyeksi panen?</h3>
+        {sedangMemuat ? (
+          <p className="teks-redup">Memuat rentang prediksi...</p>
+        ) : daftarProyeksi.length === 0 ? (
+          <p className="teks-redup">Belum ada rentang proyeksi untuk ditampilkan.</p>
+        ) : (
+          <GrafikPitaKetidakpastian
+            daftarProyeksi={daftarProyeksi}
+            rentangHari={rentangHari}
+          />
         )}
       </div>
 
