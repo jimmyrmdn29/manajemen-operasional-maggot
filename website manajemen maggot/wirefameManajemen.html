@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe — Manajer / Pemilik (Web, Read-Only)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #eef1f5; padding: 24px 16px 80px; color: #1a1a1a;
+  }
+  header.page-header {
+    max-width: 1280px; margin: 0 auto 32px;
+    padding: 20px; background: #fff; border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  header.page-header h1 { font-size: 20px; margin-bottom: 6px; }
+  header.page-header p { font-size: 13px; color: #666; line-height: 1.5; }
+
+  .screen-wrap { max-width: 1280px; margin: 0 auto 40px; }
+  .screen-label { font-size: 13px; font-weight: 700; color: #334; margin-bottom: 6px; }
+  .screen-desc { font-size: 12px; color: #667; margin-bottom: 14px; line-height: 1.5; }
+
+  .browser {
+    background: #fff; border-radius: 10px;
+    overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.1);
+    border: 1px solid #d5dbe2; font-size: 13px;
+  }
+  .browser-bar {
+    background: #f5f6f8; padding: 8px 12px;
+    border-bottom: 1px solid #e1e4e8;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .browser-bar .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .browser-bar .dot:nth-child(1) { background: #ef4444; }
+  .browser-bar .dot:nth-child(2) { background: #f59e0b; }
+  .browser-bar .dot:nth-child(3) { background: #22c55e; }
+  .browser-bar .url {
+    flex: 1; background: #fff; padding: 4px 10px;
+    border-radius: 6px; font-size: 11px; color: #667;
+    border: 1px solid #e1e4e8; margin-left: 8px;
+  }
+
+  .topbar {
+    background: #1e293b; color: #fff;
+    padding: 10px 16px; display: flex;
+    align-items: center; justify-content: space-between;
+    font-size: 12px;
+  }
+  .topbar .brand { font-weight: 800; letter-spacing: .5px; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  .topbar .brand img { width: 18px; height: 18px; filter: brightness(0) invert(1); }
+  .topbar .right { display: flex; gap: 12px; align-items: center; font-size: 11px; }
+  .topbar .right img { width: 14px; height: 14px; filter: brightness(0) invert(1); vertical-align: middle; }
+
+  .layout { display: flex; }
+  .sidebar {
+    width: 180px; background: #f5f6f8;
+    border-right: 1px solid #e1e4e8;
+    padding: 12px 0; flex-shrink: 0; min-height: 600px;
+  }
+  .sidebar .nav-item {
+    padding: 8px 16px; font-size: 12px; color: #334;
+    cursor: pointer; border-left: 3px solid transparent;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sidebar .nav-item img { width: 14px; height: 14px; opacity: .7; }
+  .sidebar .nav-item:hover { background: #e9ecf0; }
+  .sidebar .nav-item.active {
+    background: #fff; color: #2563eb;
+    border-left-color: #2563eb; font-weight: 700;
+  }
+
+  .main { flex: 1; padding: 18px 22px; background: #fff; }
+  .main h2 { font-size: 15px; margin-bottom: 14px; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat-card {
+    background: #f9fafb; border: 1px solid #e5e7eb;
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .stat-card .lbl { font-size: 10px; color: #667; text-transform: uppercase; letter-spacing: .5px; }
+  .stat-card .val { font-size: 20px; font-weight: 800; margin-top: 2px; }
+  .stat-card .sub { font-size: 10px; color: #888; margin-top: 2px; }
+
+  .section-box {
+    background: #f9fafb; border: 1px solid #e5e7eb;
+    border-radius: 8px; padding: 12px 14px; margin-bottom: 14px;
+  }
+  .section-box h3 {
+    font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    color: #334; text-transform: uppercase; letter-spacing: .5px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .section-box h3 img { width: 14px; height: 14px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table th {
+    text-align: left; padding: 8px 10px; font-size: 10px;
+    text-transform: uppercase; color: #667; letter-spacing: .5px;
+    background: #f0f2f5; border-bottom: 1px solid #e1e4e8;
+  }
+  table td { padding: 8px 10px; border-bottom: 1px solid #eef1f5; }
+
+  .btn {
+    display: inline-block; padding: 6px 12px;
+    border-radius: 6px; font-size: 11px; font-weight: 600;
+    border: 1px solid #cfd5dc; background: #fff;
+    color: #1a1a1a; cursor: pointer; font-family: inherit;
+  }
+  .btn.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .btn.sm { padding: 4px 8px; font-size: 10px; }
+  .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+
+  .badge {
+    display: inline-block; padding: 2px 8px;
+    border-radius: 10px; font-size: 10px; font-weight: 700;
+  }
+  .badge.green { background: #dcfce7; color: #166534; }
+  .badge.red { background: #fee2e2; color: #991b1b; }
+  .badge.blue { background: #dbeafe; color: #1e40af; }
+
+  .chart-placeholder {
+    height: 140px; background:
+      repeating-linear-gradient(0deg, #f0f2f5 0px, #f0f2f5 1px, #f9fafb 1px, #f9fafb 20px);
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    color: #888; font-size: 11px; font-style: italic;
+  }
+
+  .alert-row {
+    background: #fff8e1; border-left: 3px solid #f59e0b;
+    padding: 8px 12px; margin-bottom: 6px; border-radius: 4px;
+    font-size: 11px;
+  }
+
+  .ro-badge {
+    background: #e5e7eb; color: #4b5563;
+    padding: 2px 8px; border-radius: 10px;
+    font-size: 10px; font-weight: 700;
+  }
+
+  .brand-logo { width: 44px; height: 44px; display: block; margin: 0 auto 6px; }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Wireframe — Manajer / Pemilik</h1>
+  <p>Semua screen untuk aktor Manajer (web, read-only). Tidak ada tombol input, koreksi, atau aksi operasional. Hanya konsumsi output agregat, laporan, dan tren.</p>
+</header>
+
+<!-- M-01 DASHBOARD EKSEKUTIF -->
+<div class="screen-wrap">
+  <div class="screen-label">M-01 — Dashboard Eksekutif</div>
+  <div class="screen-desc">Ringkasan bulan berjalan, tren panen, per ruang, anomali (view-only).</div>
+  <div class="browser">
+    <div class="browser-bar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <div class="url">https://maggot.sys/manajer/dashboard</div>
+    </div>
+    <div class="topbar">
+      <div class="brand"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/bug-fill.svg"> MAGGOT SYS</div>
+      <div class="right">
+        <span>Manajer: Joko</span>
+        <span class="ro-badge">READ ONLY</span>
+        <span style="cursor:pointer;">Logout</span>
+      </div>
+    </div>
+    <div class="layout">
+      <div class="sidebar">
+        <div class="nav-item active"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/speedometer2.svg">Dashboard</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/file-earmark-text.svg">Laporan</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam.svg">Batch (RO)</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/graph-up.svg">Model (RO)</div>
+      </div>
+      <div class="main">
+        <h2>Ringkasan Bulan Ini — Des 2025</h2>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="lbl">Total Panen</div>
+            <div class="val">1.240 kg</div>
+            <div class="sub">naik 18% vs Nov</div>
+          </div>
+          <div class="stat-card">
+            <div class="lbl">Batch Selesai</div>
+            <div class="val">96</div>
+            <div class="sub">dari 96 direncanakan</div>
+          </div>
+          <div class="stat-card">
+            <div class="lbl">Rata-rata/Batch</div>
+            <div class="val">12,9 kg</div>
+            <div class="sub">target 12 kg</div>
+          </div>
+          <div class="stat-card">
+            <div class="lbl">MAPE Berat</div>
+            <div class="val" style="color:#16a34a;">8,2%</div>
+            <div class="sub">tren membaik</div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>Tren Panen (30 Hari)</h3>
+          <div class="chart-placeholder">[bar/line chart 30 hari — naik-turun]</div>
+        </div>
+
+        <div class="section-box">
+          <h3>Per Ruang</h3>
+          <table>
+            <thead>
+              <tr><th>Ruang</th><th>Panen</th><th>Batch</th><th>Rata-rata/hari</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Ruang A</td><td>640 kg</td><td>48</td><td>21,3 kg</td></tr>
+              <tr><td>Ruang B</td><td>400 kg</td><td>32</td><td>12,5 kg</td></tr>
+              <tr><td>Ruang C</td><td>200 kg</td><td>16</td><td>6,7 kg</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-box">
+          <h3>Anomali (3) — view only</h3>
+          <div class="alert-row"><b>#128</b> panen beda 42% dari prediksi — sudah ditangani admin</div>
+          <div class="alert-row"><b>#134</b> pakan tidak wajar — menunggu verifikasi admin</div>
+          <div class="alert-row">Suhu Ruang C belum diinput 2 hari — sistem pakai fallback iklim</div>
+        </div>
+
+        <button class="btn primary sm">Lihat Laporan Bulanan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- M-02 LAPORAN BULANAN -->
+<div class="screen-wrap">
+  <div class="screen-label">M-02 — Laporan Bulanan</div>
+  <div class="screen-desc">Laporan lengkap bulanan. Ekspor PDF/CSV. Filter periode.</div>
+  <div class="browser">
+    <div class="browser-bar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <div class="url">https://maggot.sys/manajer/laporan</div>
+    </div>
+    <div class="topbar">
+      <div class="brand"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/bug-fill.svg"> MAGGOT SYS</div>
+      <div class="right">
+        <span>Manajer: Joko</span>
+        <span class="ro-badge">READ ONLY</span>
+        <span style="cursor:pointer;">Logout</span>
+      </div>
+    </div>
+    <div class="layout">
+      <div class="sidebar">
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/speedometer2.svg">Dashboard</div>
+        <div class="nav-item active"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/file-earmark-text.svg">Laporan</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam.svg">Batch (RO)</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/graph-up.svg">Model (RO)</div>
+      </div>
+      <div class="main">
+        <h2>Laporan Bulanan</h2>
+        <div style="display:flex;gap:8px;margin-bottom:14px;align-items:center;">
+          <span style="font-size:12px;">Periode:</span>
+          <select class="btn" style="padding:6px 10px;"><option>Des 2025</option><option>Nov 2025</option></select>
+          <button class="btn primary sm">Ekspor PDF</button>
+          <button class="btn sm">Ekspor CSV</button>
+        </div>
+
+        <div class="section-box">
+          <h3>Ringkasan</h3>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;font-size:12px;">
+            <div><b>Total panen</b><br><span style="font-size:16px;">1.240 kg</span></div>
+            <div><b>Total pakan</b><br><span style="font-size:16px;">6.800 kg</span></div>
+            <div><b>Rasio konversi</b><br><span style="font-size:16px;">5,5 : 1</span></div>
+            <div><b>Batch selesai</b><br><span style="font-size:16px;">96</span></div>
+            <div><b>Rata-rata siklus</b><br><span style="font-size:16px;">15,4 hari</span></div>
+            <div><b>Rata-rata panen/batch</b><br><span style="font-size:16px;">12,9 kg</span></div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>Per Ruang</h3>
+          <table>
+            <thead>
+              <tr><th>Ruang</th><th>Panen</th><th>Batch</th><th>Rata-rata/hari</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Ruang A</td><td>640 kg</td><td>48</td><td>21,3 kg</td><td><span class="badge green">Normal</span></td></tr>
+              <tr><td>Ruang B</td><td>400 kg</td><td>32</td><td>12,5 kg</td><td><span class="badge blue">Stabil</span></td></tr>
+              <tr><td>Ruang C</td><td>200 kg</td><td>16</td><td>6,7 kg</td><td><span class="badge red">Stagnan</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-box">
+          <h3>Akurasi Model</h3>
+          <table>
+            <thead><tr><th>Metrik</th><th>Nilai</th><th>Tren</th></tr></thead>
+            <tbody>
+              <tr><td>MAPE berat</td><td>8,2%</td><td><span class="badge green">turun dari 18% (Okt)</span></td></tr>
+              <tr><td>MAPE tanggal</td><td>1,3 hari</td><td><span class="badge green">turun dari 2,8 (Okt)</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- M-03 DETAIL TREND -->
+<div class="screen-wrap">
+  <div class="screen-label">M-03 — Detail Trend</div>
+  <div class="screen-desc">Tren multi-bulan dengan insight otomatis. Read-only.</div>
+  <div class="browser">
+    <div class="browser-bar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <div class="url">https://maggot.sys/manajer/laporan/trend</div>
+    </div>
+    <div class="topbar">
+      <div class="brand"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/bug-fill.svg"> MAGGOT SYS</div>
+      <div class="right">
+        <span>Manajer: Joko</span>
+        <span class="ro-badge">READ ONLY</span>
+        <span style="cursor:pointer;">Logout</span>
+      </div>
+    </div>
+    <div class="layout">
+      <div class="sidebar">
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/speedometer2.svg">Dashboard</div>
+        <div class="nav-item active"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/file-earmark-text.svg">Laporan</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam.svg">Batch (RO)</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/graph-up.svg">Model (RO)</div>
+      </div>
+      <div class="main">
+        <h2>Tren Panen — 6 Bulan</h2>
+
+        <div class="section-box">
+          <h3>Multi-Series Chart</h3>
+          <div class="chart-placeholder">[Line chart multi-series: total panen/bulan · rata-rata per batch · MAPE berat %]</div>
+          <div style="font-size:11px;color:#556;margin-top:8px;">
+            <b>Legend:</b> biru = Total panen · hijau = Rata-rata/batch · oranye = MAPE
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>Insight Otomatis</h3>
+          <div style="font-size:12px;line-height:1.8;color:#334;">
+            · Panen naik <b>18%</b> vs bulan lalu<br>
+            · <b>Ruang B</b> stagnan — perlu investigasi<br>
+            · MAPE membaik konsisten (18% turun ke 8,2%)
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary sm">Ekspor PDF</button>
+          <button class="btn sm">Ekspor CSV</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- M-04 BATCH READ-ONLY -->
+<div class="screen-wrap">
+  <div class="screen-label">M-04 — Daftar Batch (Read-Only)</div>
+  <div class="screen-desc">Manajer bisa melihat daftar batch untuk konteks, tapi tidak ada tombol edit/koreksi.</div>
+  <div class="browser">
+    <div class="browser-bar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <div class="url">https://maggot.sys/manajer/batch</div>
+    </div>
+    <div class="topbar">
+      <div class="brand"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/bug-fill.svg"> MAGGOT SYS</div>
+      <div class="right">
+        <span>Manajer: Joko</span>
+        <span class="ro-badge">READ ONLY</span>
+        <span style="cursor:pointer;">Logout</span>
+      </div>
+    </div>
+    <div class="layout">
+      <div class="sidebar">
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/speedometer2.svg">Dashboard</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/file-earmark-text.svg">Laporan</div>
+        <div class="nav-item active"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam.svg">Batch (RO)</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/graph-up.svg">Model (RO)</div>
+      </div>
+      <div class="main">
+        <h2>Daftar Batch</h2>
+        <div style="font-size:11px;color:#888;margin-bottom:10px;">
+          Tampilan read-only. Tidak ada aksi edit/koreksi.
+        </div>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Kotak</th><th>Umur</th><th>Status</th><th>Prediksi Berat</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>#128</b></td><td>A-12</td><td>15 hari</td><td><span class="badge blue">siap_panen</span></td><td>12,4 kg (92%)</td></tr>
+            <tr><td><b>#129</b></td><td>A-08</td><td>14 hari</td><td><span class="badge green">aktif</span></td><td>11,8 kg (88%)</td></tr>
+            <tr><td><b>#130</b></td><td>A-03</td><td>13 hari</td><td><span class="badge green">aktif</span></td><td>13,2 kg (85%)</td></tr>
+            <tr><td><b>#127</b></td><td>B-05</td><td>16 hari</td><td><span class="badge blue">dikonfirmasi</span></td><td>10,1 kg OK</td></tr>
+            <tr><td><b>#126</b></td><td>C-01</td><td>15 hari</td><td><span class="badge red">dikoreksi</span></td><td>(edit admin)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- M-05 MODEL READ-ONLY -->
+<div class="screen-wrap">
+  <div class="screen-label">M-05 — Kesehatan Model (Read-Only)</div>
+  <div class="screen-desc">Manajer bisa memantau kesehatan model, tapi tidak bisa rollback/edit koefisien.</div>
+  <div class="browser">
+    <div class="browser-bar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <div class="url">https://maggot.sys/manajer/model</div>
+    </div>
+    <div class="topbar">
+      <div class="brand"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/bug-fill.svg"> MAGGOT SYS</div>
+      <div class="right">
+        <span>Manajer: Joko</span>
+        <span class="ro-badge">READ ONLY</span>
+        <span style="cursor:pointer;">Logout</span>
+      </div>
+    </div>
+    <div class="layout">
+      <div class="sidebar">
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/speedometer2.svg">Dashboard</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/file-earmark-text.svg">Laporan</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam.svg">Batch (RO)</div>
+        <div class="nav-item active"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/graph-up.svg">Model (RO)</div>
+      </div>
+      <div class="main">
+        <h2>Kesehatan Model</h2>
+        <div style="font-size:12px;color:#556;margin-bottom:14px;">
+          Versi aktif: <b>v2.1.4</b> (2025-12-27)
+        </div>
+
+        <div class="section-box">
+          <h3>Akurasi</h3>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:12px;">
+            <div><b>MAPE berat</b><br><span style="font-size:20px;color:#16a34a;">8,2%</span></div>
+            <div><b>MAPE tanggal</b><br><span style="font-size:20px;color:#16a34a;">1,3 hari</span></div>
+            <div><b>Batch terkalibrasi</b><br><span style="font-size:20px;">128</span></div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>Tren MAPE (30 hari)</h3>
+          <div class="chart-placeholder">[sparkline chart: turun dari 18% ke 8%]</div>
+        </div>
+
+        <div class="section-box">
+          <h3>Catatan</h3>
+          <div style="font-size:11px;color:#556;line-height:1.6;">
+            Manajer tidak dapat mengubah koefisien atau melakukan rollback. Aksi tersebut hanya tersedia untuk Admin di halaman Kesehatan Model.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

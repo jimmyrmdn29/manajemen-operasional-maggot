@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe — Operator Lapangan (Mobile)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #eef1f5;
+    padding: 24px 16px 80px;
+    color: #1a1a1a;
+  }
+  header.page-header {
+    max-width: 1200px; margin: 0 auto 32px;
+    padding: 20px; background: #fff; border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  header.page-header h1 { font-size: 20px; margin-bottom: 6px; }
+  header.page-header p { font-size: 13px; color: #666; line-height: 1.5; }
+
+  .screen-wrap { max-width: 1200px; margin: 0 auto 40px; }
+  .screen-label { font-size: 13px; font-weight: 700; color: #334; margin-bottom: 6px; letter-spacing: .3px; }
+  .screen-desc { font-size: 12px; color: #667; margin-bottom: 14px; line-height: 1.5; }
+
+  .phone-grid { display: flex; flex-wrap: wrap; gap: 24px; }
+
+  .phone {
+    width: 340px; height: 680px;
+    border: 12px solid #1c1c1e; border-radius: 40px;
+    background: #fff; overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 8px 24px rgba(0,0,0,.15);
+    position: relative; font-size: 13px;
+  }
+  .status-bar {
+    height: 26px; background: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; font-size: 11px; font-weight: 600;
+    border-bottom: 1px solid #eee; flex-shrink: 0;
+  }
+  .status-bar .time { font-weight: 700; }
+  .status-bar .right { display: flex; gap: 6px; align-items: center; }
+
+  .app-header {
+    padding: 12px 16px; border-bottom: 1px solid #eee;
+    font-weight: 700; font-size: 15px; flex-shrink: 0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .app-header .back { color: #2563eb; cursor: pointer; font-weight: 700; font-size: 16px; }
+
+  .content { flex: 1; overflow-y: auto; padding: 14px 16px; background: #fafbfc; }
+  .content::-webkit-scrollbar { width: 4px; }
+  .content::-webkit-scrollbar-thumb { background: #d0d5dd; border-radius: 4px; }
+
+  .bottom-nav { display: flex; border-top: 1px solid #ddd; background: #fff; flex-shrink: 0; }
+  .bottom-nav .tab {
+    flex: 1; text-align: center; padding: 10px 0 12px;
+    font-size: 10px; color: #888; cursor: pointer;
+    border-top: 2px solid transparent;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .bottom-nav .tab.active { color: #2563eb; border-top-color: #2563eb; font-weight: 700; }
+  .bottom-nav .tab img { width: 16px; height: 16px; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e6ea;
+    border-radius: 10px; padding: 12px; margin-bottom: 10px;
+  }
+  .card.highlight { border-color: #2563eb; background: #f5f9ff; }
+  .card .title { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .card .sub { font-size: 11px; color: #666; margin-bottom: 8px; }
+  .card .meta { font-size: 12px; color: #333; margin-bottom: 6px; }
+
+  .section-title {
+    font-size: 11px; font-weight: 700; color: #556;
+    text-transform: uppercase; letter-spacing: .5px;
+    margin: 14px 0 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .section-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #2563eb; }
+
+  .btn {
+    display: inline-block; padding: 8px 14px;
+    border-radius: 8px; font-size: 12px; font-weight: 600;
+    border: 1px solid #cfd5dc; background: #fff;
+    color: #1a1a1a; cursor: pointer; text-align: center;
+    font-family: inherit;
+  }
+  .btn.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .btn.danger { background: #ef4444; color: #fff; border-color: #ef4444; }
+  .btn.ghost { background: transparent; }
+  .btn.block { display: block; width: 100%; }
+  .btn.sm { padding: 5px 10px; font-size: 11px; }
+
+  .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+  .btn-row .btn { flex: 1; }
+
+  .input {
+    width: 100%; padding: 9px 11px;
+    border: 1px solid #cfd5dc; border-radius: 8px;
+    font-size: 13px; background: #fff; font-family: inherit;
+  }
+  .input:focus { outline: 2px solid #2563eb; border-color: #2563eb; }
+
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 11px; color: #556; font-weight: 600; margin-bottom: 4px; }
+
+  .radio-row { display: flex; gap: 12px; align-items: center; font-size: 12px; flex-wrap: wrap; }
+  .radio-row .opt { display: flex; align-items: center; gap: 6px; }
+  .radio-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid #cfd5dc; display: inline-block;
+  }
+  .radio-dot.checked { border-color: #2563eb; background: radial-gradient(circle, #2563eb 40%, transparent 45%); }
+
+  .stepper { display: flex; align-items: center; gap: 12px; justify-content: center; padding: 6px 0; }
+  .stepper .btn-s {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid #cfd5dc; background: #fff; font-size: 18px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-family: inherit;
+  }
+  .stepper .val { font-size: 20px; font-weight: 700; min-width: 60px; text-align: center; }
+
+  .success-box { text-align: center; padding: 20px 10px; }
+  .success-box .ico { width: 56px; height: 56px; margin: 0 auto 10px; }
+  .success-box h3 { font-size: 16px; margin-bottom: 8px; }
+  .success-box p { font-size: 12px; color: #556; margin-bottom: 12px; line-height: 1.5; }
+
+  .info-box {
+    background: #fff8e1; border: 1px solid #fde68a;
+    border-radius: 8px; padding: 10px; font-size: 11px;
+    color: #78500d; line-height: 1.5; margin-top: 10px;
+  }
+  .info-box b { color: #b45309; }
+
+  .qr-box {
+    background: #1a1a1a; color: #fff;
+    border-radius: 10px; padding: 30px 20px;
+    text-align: center; margin: 10px 0; font-size: 12px;
+  }
+  .qr-frame {
+    width: 160px; height: 160px; margin: 0 auto 10px;
+    border: 2px dashed #fff; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qr-frame img { width: 48px; height: 48px; opacity: .9; }
+
+  .cam-icon { width: 18px; height: 18px; vertical-align: middle; margin-right: 6px; }
+  .brand-logo { width: 44px; height: 44px; display: block; margin: 0 auto 6px; }
+  .success-icon { width: 56px; height: 56px; }
+
+  .profile-avatar { width: 60px; height: 60px; border-radius: 50%; display: block; margin: 0 auto 8px; }
+  .avatar-md { width: 28px; height: 28px; border-radius: 50%; vertical-align: middle; margin-right: 6px; }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Wireframe — Operator Lapangan</h1>
+  <p>Semua screen untuk aktor Operator (mobile). Aksi harian &lt; 10 detik per aksi. Tidak ada input kadar air, kepadatan, survival rate, atau total pakan harian. Suhu ruang opsional.</p>
+</header>
+
+<!-- O-01 LOGIN -->
+<div class="screen-wrap">
+  <div class="screen-label">O-01 — Login</div>
+  <div class="screen-desc">Login pakai username + password dari admin. Setelah login ke Beranda (O-02).</div>
+  <div class="phone-grid">
+    <div class="phone">
+      <div class="status-bar">
+        <span class="time">07:00</span>
+        <span class="right">
+          <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/cell.svg" width="12" height="12">
+          <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/wifi.svg" width="12" height="12">
+          <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/battery-full.svg" width="12" height="12">
+        </span>
+      </div>
+      <div class="content" style="display:flex;flex-direction:column;justify-content:center;align-items:center;background:#fff;">
+        <img class="brand-logo" src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/bug-fill.svg">
+        <div style="font-weight:800;font-size:18px;letter-spacing:1px;margin-bottom:28px;">MAGGOT SYS</div>
+        <div style="width:100%;max-width:260px;">
+          <div class="field"><label>Username</label><input class="input" placeholder="budi"></div>
+          <div class="field"><label>Password</label><input class="input" type="password" placeholder="********"></div>
+          <button class="btn primary block" style="margin-top:14px;">MASUK</button>
+          <div style="text-align:center;font-size:11px;color:#888;margin-top:16px;">Lupa password? Hubungi admin</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- O-02 BERANDA -->
+<div class="screen-wrap">
+  <div class="screen-label">O-02 — Beranda</div>
+  <div class="screen-desc">Antrean panen hari ini (satu tap untuk panen), tombol suhu ruang, daftar kotak aktif untuk pakan.</div>
+  <div class="phone-grid">
+    <div class="phone">
+      <div class="status-bar">
+        <span class="time">07:05</span>
+        <span class="right">
+          <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/cell.svg" width="12" height="12">
+          <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/wifi.svg" width="12" height="12">
+          <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/battery-full.svg" width="12" height="12">
+        </span>
+      </div>
+      <div class="app-header">Beranda</div>
+      <div class="content">
+        <div style="font-size:12px;color:#556;margin-bottom:12px;">Selamat pagi, <b>Budi</b> · Ruang A, B</div>
+
+        <div class="section-title"><span class="dot"></span> Antrean Panen Hari Ini (2)</div>
+        <div class="card highlight">
+          <div class="title">Ruang A · Kotak 12</div>
+          <div class="sub">Prediksi 12,4 kg · 92% yakin</div>
+          <button class="btn primary sm block">PANEN</button>
+        </div>
+        <div class="card highlight">
+          <div class="title">Ruang B · Kotak 05</div>
+          <div class="sub">Prediksi 10,1 kg · 87% yakin</div>
+          <button class="btn primary sm block">PANEN</button>
+        </div>
+
+        <div class="section-title"><span class="dot"></span> Suhu Ruang Hari Ini</div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span>Ruang A</span>
+            <span style="color:#16a34a;font-weight:700;">29°C · terisi</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span>Ruang B</span>
+            <button class="btn sm">Isi</button>
+          </div>
+        </div>
+
+        <div class="section-title"><span class="dot"></span> Kotak Aktif</div>
+        <div class="card">
+          <div class="title">Kotak 01</div>
+          <div class="sub">12 hari · 3,2 kg pakan · Ruang A</div>
+        </div>
+        <div class="card">
+          <div class="title">Kotak 02</div>
+          <div class="sub">10 hari · 2,1 kg pakan · Ruang A</div>
+        </div>
+        <div class="card">
+          <div class="title">Kotak 03</div>
+          <div class="sub">8 hari · 1,5 kg pakan · Ruang A</div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="tab active"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/house.svg" width="16" height="16">Beranda</div>
+        <div class="tab"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam.svg" width="16" height="16">Panen</div>
+        <div class="tab"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/egg-fried.svg" width="16" height="16">Pakan</div>
+        <div class="tab"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/person.svg" width="16" height="16">Profil</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- O-03 SCAN QR -->
+<div class="screen-wrap">
+  <div class="screen-label">O-03 — Scan QR Kotak</div>
+  <div class="screen-desc">Arahkan kamera ke QR di kotak. Opsional, untuk mempercepat pilih kotak.</div>
+  <div class="phone-grid">
+    <div class="phone">
+      <div class="status-bar">
+        <span class="time">07:10</span>
+        <span class="right">
+          <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/cell.svg" width="12" height="12">
+          <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/wifi.svg" width="12" height="12">
+          <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/battery-full.svg" width="12" height="12">
+        </span>
+      </div>
+      <div class="app-header"><span class="back">Kembali</span> Pilih Kotak</div>
+      <div class="content">
+        <div class="qr-box">
+          <div class="qr-frame">
+            <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/qr-code.svg" width="48" height="48" alt="QR">
+          </div>
+          <div>Arahkan ke QR kotak</div>
+        </div>
+        <div style="font-size:11px;color:#666;text-align:center;margin:10px 0;">atau pilih manual</div>
+        <div class="field"><input class="input" placeholder="Cari kotak..."></div>
+        <div class="section-title"><span class="dot"></span> Ruang A</div>
+        <div class="card">Kotak 01</div>
+        <div class="card">Kotak 02</div>
+        <div class="card">Kotak 03</div>
+      </div>
+      <div class="bottom-nav">
+        <div class="tab"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/house.svg" width="16" height="16">Beranda</div>
+        <div class="tab"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam.svg" width="16" height="16">Panen</div>
+        <div class="tab active"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/egg-fried.svg" width="16" height="16">Pakan</div>
+        <div class="tab"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/person.svg" width="16" height="16">Profil</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- O-04 PILIH KOTAK -->
+<div class="screen-wrap">
+  <div class="screen-label">O-04 — Pilih Kotak (Input Pakan Step 1)</div>
+  <div class="screen-desc">Pilih kotak atau scan QR untuk mulai beri pakan.</div>
+  <div class="phone-grid">
+    <div class="phone">
+      <div class="status-bar">
+        <span class="time">07:12</span>
+        <span class="right">
+          <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/cell.svg" width="12" height="12">
+          <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/wifi.svg" width="12" height="12">
+          <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/battery-full.svg" width="12" height="12">
+        </span>
+      </div>
+      <div class="app-header"><span class="back">Kembali</span> Beri Pakan</div>
+      <div class="content">
+        <button class="btn primary block" style="margin-bottom:12px;">
+          <img class="cam-icon" src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/qr-code.svg" alt="QR"> Scan QR Kotak
+        </button>
+        <div class="field">
+          <select class="input"><option>Ruang A</option><option>Ruang B</option></select>
+        </div>
+        <div class="card" style="cursor:pointer;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="title">Kotak 01</div>
+              <div class="sub">12 hari · 3,2 kg pakan</div>
+            </div>
+            <button class="btn sm primary">PILIH</button>
+          </div>
+        </div>
+        <div class="card" style="cursor:pointer;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="title">Kotak 02</div>
+              <div class="sub">10 hari · 2,1 kg pakan</div>
+            </div>
+            <button class="btn sm primary">PILIH</button>
+          </div>
+        </div>
+        <div class="card" style="cursor:pointer;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="title">Kotak 03</div>
+              <div class="sub">8 hari · 1,5 kg pakan</div>
+            </div>
+            <button class="btn sm primary">PILIH</button>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="tab"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/house.svg" width="16" height="16">Beranda</div>
+        <div class="tab"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam.svg" width="16" height="16">Panen</div>
+        <div class="tab active"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/egg-fried.svg" width="16" height="16">Pakan</div>
+        <div class="tab"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/person.svg" width="16" height="16">Profil</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- O-05 INPUT PAKAN STEP 2 -->
+<div class="screen-wrap">
+  <div class="screen-label">O-05 — Input Pakan Step 2: Jumlah + Jenis</div>
+  <div class="screen-desc">Stepper jumlah scoop/ember + dropdown jenis substrat. Konversi ke kg pakai tabel kalibrasi wadah.</div>
+  <div class="phone-grid">
+    <div class="phone">
+      <div class="status-bar">
+        <span class="time">07:14</span>
+        <span class="right">
+          <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/cell.svg" width="12" height="12">
+          <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/wifi.svg" width="12" height="12">
+          <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/battery-full.svg" width="12" height="12">
+        </span>
+      </div>
+      <div class="app-header"><span class="back">Kembali</span> Beri Pakan · A · K01</div>
+      <div class="content">
+        <div style="font-size:11px;color:#556;margin-bottom:4px;">Sudah diberi hari ini:</div>
+        <div class="card" style="background:#f5f5f5;border-style:dashed;font-size:11px;">
+          · 08:12 — 3 scoop sisa makanan<br>
+          · 15:40 — 2 scoop sisa makanan<br>
+          <b>Total: 6,0 kg</b>
+        </div>
+
+        <div class="section-title"><span class="dot"></span> Pemberian Baru</div>
+        <div class="card">
+          <div class="field"><label>Jumlah</label></div>
+          <div class="stepper">
+            <button class="btn-s">-</button>
+            <span class="val">3</span>
+            <button class="btn-s">+</button>
+          </div>
+          <div class="field" style="margin-top:8px;">
+            <label>Satuan</label>
+            <select class="input"><option>scoop</option><option>ember</option></select>
+          </div>
+          <div style="font-size:10px;color:#888;text-align:center;">kalibrasi: 1 scoop = 1,2 kg</div>
+
+          <div class="field" style="margin-top:12px;">
+            <label>Jenis substrat</label>
+            <select class="input">
+              <option>sisa makanan</option>
+              <option>buah-sayur</option>
+              <option>campuran</option>
+              <option>lain</option>
+            </select>
+          </div>
+
+          <div style="text-align:center;padding:10px;background:#eef4ff;border-radius:8px;font-size:13px;font-weight:700;color:#2563eb;margin-top:8px;">
+            Estimasi: 3,6 kg
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn">Batal</button>
+          <button class="btn primary">SIMPAN</button>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="tab"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/house.svg" width="16" height="16">Beranda</div>
+        <div class="tab"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam.svg" width="16" height="16">Panen</div>
+        <div class="tab active"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/egg-fried.svg" width="16" height="16">Pakan</div>
+        <div class="tab"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/person.svg" width="16" height="16">Profil</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- O-06 SUKSES PAKAN -->
+<d

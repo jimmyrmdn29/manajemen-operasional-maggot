@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe — Admin Produksi (Web)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #eef1f5; padding: 24px 16px 80px; color: #1a1a1a;
+  }
+  header.page-header {
+    max-width: 1280px; margin: 0 auto 32px;
+    padding: 20px; background: #fff; border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  header.page-header h1 { font-size: 20px; margin-bottom: 6px; }
+  header.page-header p { font-size: 13px; color: #666; line-height: 1.5; }
+
+  .screen-wrap { max-width: 1280px; margin: 0 auto 40px; }
+  .screen-label { font-size: 13px; font-weight: 700; color: #334; margin-bottom: 6px; }
+  .screen-desc { font-size: 12px; color: #667; margin-bottom: 14px; line-height: 1.5; }
+
+  .browser {
+    background: #fff; border-radius: 10px;
+    overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.1);
+    border: 1px solid #d5dbe2; font-size: 13px;
+  }
+  .browser-bar {
+    background: #f5f6f8; padding: 8px 12px;
+    border-bottom: 1px solid #e1e4e8;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .browser-bar .dot { width: 10px; height: 10px; border-radius: 50%; background: #cfd5dc; }
+  .browser-bar .dot:nth-child(1) { background: #ef4444; }
+  .browser-bar .dot:nth-child(2) { background: #f59e0b; }
+  .browser-bar .dot:nth-child(3) { background: #22c55e; }
+  .browser-bar .url {
+    flex: 1; background: #fff; padding: 4px 10px;
+    border-radius: 6px; font-size: 11px; color: #667;
+    border: 1px solid #e1e4e8; margin-left: 8px;
+  }
+
+  .app { display: flex; min-height: 620px; }
+  .topbar {
+    background: #1e293b; color: #fff;
+    padding: 10px 16px; display: flex;
+    align-items: center; justify-content: space-between;
+    font-size: 12px;
+  }
+  .topbar .brand { font-weight: 800; letter-spacing: .5px; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  .topbar .brand img { width: 18px; height: 18px; filter: brightness(0) invert(1); }
+  .topbar .right { display: flex; gap: 12px; align-items: center; font-size: 11px; }
+  .topbar .badge { background: #ef4444; color: #fff; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-weight: 700; }
+  .topbar .right img { width: 14px; height: 14px; filter: brightness(0) invert(1); vertical-align: middle; }
+
+  .layout { display: flex; flex: 1; }
+  .sidebar {
+    width: 180px; background: #f5f6f8;
+    border-right: 1px solid #e1e4e8;
+    padding: 12px 0; flex-shrink: 0;
+  }
+  .sidebar .nav-item {
+    padding: 8px 16px; font-size: 12px; color: #334;
+    cursor: pointer; border-left: 3px solid transparent;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sidebar .nav-item img { width: 14px; height: 14px; opacity: .7; }
+  .sidebar .nav-item:hover { background: #e9ecf0; }
+  .sidebar .nav-item.active {
+    background: #fff; color: #2563eb;
+    border-left-color: #2563eb; font-weight: 700;
+  }
+
+  .main { flex: 1; padding: 18px 22px; background: #fff; overflow-x: auto; }
+  .main h2 { font-size: 15px; margin-bottom: 14px; color: #1a1a1a; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat-card {
+    background: #f9fafb; border: 1px solid #e5e7eb;
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .stat-card .lbl { font-size: 10px; color: #667; text-transform: uppercase; letter-spacing: .5px; }
+  .stat-card .val { font-size: 20px; font-weight: 800; margin-top: 2px; }
+  .stat-card.alert .val { color: #ef4444; }
+
+  .section-box {
+    background: #f9fafb; border: 1px solid #e5e7eb;
+    border-radius: 8px; padding: 12px 14px; margin-bottom: 14px;
+  }
+  .section-box h3 {
+    font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    color: #334; text-transform: uppercase; letter-spacing: .5px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .section-box h3 img { width: 14px; height: 14px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table th {
+    text-align: left; padding: 8px 10px; font-size: 10px;
+    text-transform: uppercase; color: #667; letter-spacing: .5px;
+    background: #f0f2f5; border-bottom: 1px solid #e1e4e8;
+  }
+  table td { padding: 8px 10px; border-bottom: 1px solid #eef1f5; }
+  table tr:hover td { background: #f9fafb; }
+
+  .btn {
+    display: inline-block; padding: 6px 12px;
+    border-radius: 6px; font-size: 11px; font-weight: 600;
+    border: 1px solid #cfd5dc; background: #fff;
+    color: #1a1a1a; cursor: pointer; font-family: inherit;
+  }
+  .btn.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .btn.danger { background: #ef4444; color: #fff; border-color: #ef4444; }
+  .btn.sm { padding: 4px 8px; font-size: 10px; }
+  .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+
+  .badge {
+    display: inline-block; padding: 2px 8px;
+    border-radius: 10px; font-size: 10px; font-weight: 700;
+  }
+  .badge.green { background: #dcfce7; color: #166534; }
+  .badge.blue { background: #dbeafe; color: #1e40af; }
+  .badge.red { background: #fee2e2; color: #991b1b; }
+  .badge.yellow { background: #fef3c7; color: #92400e; }
+  .badge.gray { background: #e5e7eb; color: #4b5563; }
+
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 11px; color: #556; font-weight: 600; margin-bottom: 4px; }
+  .input {
+    width: 100%; padding: 7px 10px; border: 1px solid #cfd5dc;
+    border-radius: 6px; font-size: 12px; background: #fff; font-family: inherit;
+  }
+
+  .alert-row {
+    background: #fff8e1; border-left: 3px solid #f59e0b;
+    padding: 8px 12px; margin-bottom: 6px; border-radius: 4px;
+    font-size: 11px;
+  }
+  .alert-row b { color: #92400e; }
+
+  .chart-placeholder {
+    height: 100px; background:
+      repeating-linear-gradient(0deg, #f0f2f5 0px, #f0f2f5 1px, #f9fafb 1px, #f9fafb 20px);
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    color: #888; font-size: 11px; font-style: italic;
+  }
+
+  .brand-logo { width: 44px; height: 44px; display: block; margin: 0 auto 6px; }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Wireframe — Admin Produksi</h1>
+  <p>Semua screen untuk aktor Admin (web). Admin mengelola master data, membuat batch, memverifikasi anomali, memantau kesehatan model. Input berat bibit hanya di sini (sekali per batch), bukan harian.</p>
+</header>
+
+<!-- A-01 LOGIN -->
+<div class="screen-wrap">
+  <div class="screen-label">A-01 — Login</div>
+  <div class="screen-desc">Login admin via email/username + password.</div>
+  <div class="browser">
+    <div class="browser-bar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <div class="url">https://maggot.sys/admin/login</div>
+    </div>
+    <div style="min-height:560px;display:flex;align-items:center;justify-content:center;background:#f9fafb;">
+      <div style="width:340px;background:#fff;padding:30px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.08);">
+        <div style="text-align:center;margin-bottom:20px;">
+          <img class="brand-logo" src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/bug-fill.svg">
+          <div style="font-weight:800;font-size:16px;margin-top:6px;">MAGGOT SYS — ADMIN</div>
+        </div>
+        <div class="field"><label>Email / Username</label><input class="input" placeholder="sari@maggot.sys"></div>
+        <div class="field"><label>Password</label><input class="input" type="password" placeholder="********"></div>
+        <button class="btn primary" style="width:100%;padding:9px;margin-top:10px;font-size:12px;">MASUK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- A-02 DASHBOARD -->
+<div class="screen-wrap">
+  <div class="screen-label">A-02 — Dashboard Admin</div>
+  <div class="screen-desc">Ringkasan angka kunci, daftar anomali yang perlu perhatian, kesehatan model, aktivitas terbaru.</div>
+  <div class="browser">
+    <div class="browser-bar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <div class="url">https://maggot.sys/admin/dashboard</div>
+    </div>
+    <div class="topbar">
+      <div class="brand"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/bug-fill.svg"> MAGGOT SYS</div>
+      <div class="right">
+        <span>Admin: Sari</span>
+        <span><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/bell.svg"> <span class="badge">3</span></span>
+        <span style="cursor:pointer;">Logout</span>
+      </div>
+    </div>
+    <div class="layout">
+      <div class="sidebar">
+        <div class="nav-item active"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/speedometer2.svg">Dashboard</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam.svg">Batch</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/database.svg">Master Data</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/exclamation-triangle.svg">Verifikasi</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/graph-up.svg">Model</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/journal-text.svg">Audit Log</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/people.svg">User</div>
+      </div>
+      <div class="main">
+        <h2>Dashboard</h2>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="lbl">Batch Aktif</div><div class="val">47</div></div>
+          <div class="stat-card"><div class="lbl">Siap Panen</div><div class="val">2</div></div>
+          <div class="stat-card"><div class="lbl">Panen Hari Ini</div><div class="val">12</div></div>
+          <div class="stat-card alert"><div class="lbl">Anomali</div><div class="val">3</div></div>
+        </div>
+
+        <div class="section-box">
+          <h3><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/exclamation-triangle-fill.svg"> Perlu Perhatian (3)</h3>
+          <div class="alert-row"><b>Panen #128</b> beda 42% dari prediksi (7,2 vs 12,4 kg)</div>
+          <div class="alert-row"><b>Pakan #134</b> = 45 kg dalam 1 pemberian (tidak wajar)</div>
+          <div class="alert-row"><b>Suhu Ruang B</b> belum diinput 2 hari</div>
+          <button class="btn sm" style="margin-top:6px;">Lihat Semua</button>
+        </div>
+
+        <div class="section-box">
+          <h3>Kesehatan Model</h3>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:12px;">
+            <div><b>MAPE berat</b><br><span style="font-size:18px;color:#16a34a;">8,2%</span><br><span style="font-size:10px;color:#888;">target &le; 15%</span></div>
+            <div><b>MAPE tanggal</b><br><span style="font-size:18px;color:#16a34a;">1,3 hari</span><br><span style="font-size:10px;color:#888;">target &le; 3</span></div>
+            <div><b>Batch terkalibrasi</b><br><span style="font-size:18px;">128</span></div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>Aktivitas Terbaru</h3>
+          <div style="font-size:11px;color:#556;line-height:1.8;">
+            · 14:22 — Operator Budi panen Batch #128<br>
+            · 14:08 — Operator Ani pakan Batch #134<br>
+            · 13:55 — Scheduler kalibrasi model v2.1.4
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- A-03 MASTER RUANG -->
+<div class="screen-wrap">
+  <div class="screen-label">A-03 — Master Data: Ruang</div>
+  <div class="screen-desc">Kelola ruang budidaya. Suhu dipantau di level ruang, jadi setiap ruang punya baris sendiri.</div>
+  <div class="browser">
+    <div class="browser-bar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <div class="url">https://maggot.sys/admin/master/ruang</div>
+    </div>
+    <div class="topbar">
+      <div class="brand"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/bug-fill.svg"> MAGGOT SYS</div>
+      <div class="right"><span>Admin: Sari</span><span><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/bell.svg"></span><span>Logout</span></div>
+    </div>
+    <div class="layout">
+      <div class="sidebar">
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/speedometer2.svg">Dashboard</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam.svg">Batch</div>
+        <div class="nav-item active"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/database.svg">Master Data</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/exclamation-triangle.svg">Verifikasi</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/graph-up.svg">Model</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/journal-text.svg">Audit Log</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/people.svg">User</div>
+      </div>
+      <div class="main">
+        <h2>Master Data — Ruang</h2>
+        <button class="btn primary sm" style="margin-bottom:10px;">+ Tambah Ruang</button>
+        <table>
+          <thead>
+            <tr><th>Nama</th><th>Lokasi</th><th>Luas</th><th>Jumlah Kotak</th><th>Aksi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Ruang A</b></td><td>Gd. Utara</td><td>30 m&sup2;</td><td>30</td><td><button class="btn sm">Edit</button></td></tr>
+            <tr><td><b>Ruang B</b></td><td>Gd. Selatan</td><td>20 m&sup2;</td><td>20</td><td><button class="btn sm">Edit</button></td></tr>
+            <tr><td><b>Ruang C</b></td><td>Gd. Barat</td><td>15 m&sup2;</td><td>15</td><td><button class="btn sm">Edit</button></td></tr>
+          </tbody>
+        </table>
+
+        <div class="section-box" style="margin-top:16px;">
+          <h3>Form Tambah / Edit</h3>
+          <div class="field"><label>Nama Ruang</label><input class="input" placeholder="Ruang A"></div>
+          <div class="field"><label>Lokasi</label><input class="input" placeholder="Gedung Utara"></div>
+          <div class="field"><label>Luas (m&sup2;)</label><input class="input" placeholder="30"></div>
+          <div class="field"><label>Keterangan</label><textarea class="input" rows="2"></textarea></div>
+          <div class="btn-row"><button class="btn">Batal</button><button class="btn primary">Simpan</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- A-04 MASTER KOTAK -->
+<div class="screen-wrap">
+  <div class="screen-label">A-04 — Master Data: Kotak</div>
+  <div class="screen-desc">Daftar kotak per ruang. Status aktif/kosong. Kode QR opsional.</div>
+  <div class="browser">
+    <div class="browser-bar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <div class="url">https://maggot.sys/admin/master/kotak</div>
+    </div>
+    <div class="topbar">
+      <div class="brand"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/bug-fill.svg"> MAGGOT SYS</div>
+      <div class="right"><span>Admin: Sari</span><span><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/bell.svg"></span><span>Logout</span></div>
+    </div>
+    <div class="layout">
+      <div class="sidebar">
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/speedometer2.svg">Dashboard</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam.svg">Batch</div>
+        <div class="nav-item active"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/database.svg">Master Data</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/exclamation-triangle.svg">Verifikasi</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/graph-up.svg">Model</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/journal-text.svg">Audit Log</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/people.svg">User</div>
+      </div>
+      <div class="main">
+        <h2>Master Data — Kotak</h2>
+        <div style="display:flex;gap:8px;margin-bottom:10px;">
+          <select class="input" style="width:150px;"><option>Ruang A</option><option>Ruang B</option></select>
+          <button class="btn primary sm">+ Tambah Kotak</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Kode</th><th>Ruang</th><th>Luas</th><th>Status</th><th>Batch Aktif</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>K-01</td><td>A</td><td>0,5 m&sup2;</td><td><span class="badge green">Aktif</span></td><td>#128</td></tr>
+            <tr><td>K-02</td><td>A</td><td>0,5 m&sup2;</td><td><span class="badge gray">Kosong</span></td><td>—</td></tr>
+            <tr><td>K-03</td><td>A</td><td>0,5 m&sup2;</td><td><span class="badge green">Aktif</span></td><td>#130</td></tr>
+            <tr><td>K-04</td><td>A</td><td>0,5 m&sup2;</td><td><span class="badge green">Aktif</span></td><td>#131</td></tr>
+          </tbody>
+        </table>
+        <div class="btn-row"><button class="btn sm">Ekspor CSV</button><button class="btn sm">Import CSV</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- A-05 MASTER SUBSTRAT -->
+<div class="screen-wrap">
+  <div class="screen-label">A-05 — Master Data: Jenis Substrat</div>
+  <div class="screen-desc">DM dan eta default per jenis substrat. Nilai eta berubah otomatis oleh Scheduler setelah kalibrasi.</div>
+  <div class="browser">
+    <div class="browser-bar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <div class="url">https://maggot.sys/admin/master/substrat</div>
+    </div>
+    <div class="topbar">
+      <div class="brand"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/bug-fill.svg"> MAGGOT SYS</div>
+      <div class="right"><span>Admin: Sari</span><span><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/bell.svg"></span><span>Logout</span></div>
+    </div>
+    <div class="layout">
+      <div class="sidebar">
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/speedometer2.svg">Dashboard</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam.svg">Batch</div>
+        <div class="nav-item active"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/database.svg">Master Data</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/exclamation-triangle.svg">Verifikasi</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/graph-up.svg">Model</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/journal-text.svg">Audit Log</div>
+        <div class="nav-item"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/people.svg">User</div>
+      </div>
+      <div class="main">
+        <h2>Master Data — Jenis Substrat</h2>
+        <button class="btn primary sm" style="margin-bottom:10px;">+ Tambah Jenis</button>
+        <table>
+          <thead>
+            <tr><th>Nama</th><th>DM (bahan kering)</th><th>eta (konversi)</th><th>Aksi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>sisa_makanan</td><td>0,25</td><td>0,12</td><td><button class="btn sm">Edit</button></td></tr>
+            <tr><
